@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+strong {
+    @apply font-normal;
+}
+
+.quill-container,
+.ql-container,
+.ql-toolbar,
+.ql-editor {
+    @apply font-sans text-base;
+}
+
+.ql-container {
+    @apply min-h-[inherit];
+}
+
+.ql-editor {
+    @apply prose-a:text-primary prose-blockquote:text-secondary prose-strong:text-current prose-headings:text-current prose-headings:font-semibold prose-strong:font-bold prose-h1:prose-2xl prose-headings:leading-loose prose-h2:prose-xl prose-blockquote:!border-l-secondary prose-blockquote:italic prose-blockquote:leading-loose;
+    @apply text-current break-all min-h-[inherit] !p-0;
+}
+.ql-blank::before {
+    @apply !left-0;
+}
+
+.ql-editor img {
+    @apply rounded max-h-[720px] inline-block;
+}
+
+.ql-blank::before {
+    @apply !text-secondary !text-2xl !not-italic;
+}
+
+#editor-resizer * {
+    @apply !bg-surface-light dark:!bg-background-dark !text-onBackground-dark dark:!text-onBackground-light !border-secondary/0;
+}
+
+#editor-resizer .tooltip {
+    @apply !z-10;
+}
+
+* {
+    @apply scroll-mt-48;
+}

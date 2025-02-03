@@ -1,0 +1,38 @@
+services:
+  app:
+    image: imraneaabbou/stackmente:latest
+    env_file: .env
+    deploy:
+      replicas: 2
+    ports:
+      - "8000:80"
+    networks:
+      - net
+    depends_on:
+      - db
+    volumes:
+      - "images-data:/app/public/images"
+
+  db:
+    image: "mariadb:latest"
+    environment:
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 1
+      MARIADB_DATABASE: "${DB_DATABASE}"
+      MARIADB_ROOT_HOST: "%"
+      MARIADB_USER: "${DB_USERNAME}"
+      MARIADB_ROOT_PASSWORD: "${DB_PASSWORD}"
+      MARIADB_PASSWORD: "${DB_PASSWORD}"
+    volumes:
+      - "db-data:/var/lib/mysql"
+    networks:
+      - net
+
+networks:
+  net:
+    driver: overlay
+
+volumes:
+  db-data:
+    driver: local
+  images-data:
+    driver: local
