@@ -220,19 +220,19 @@ const CreatePostItems = () => {
     const createPostsLinks: CreatePostLink[] = [
         {
             header: t("content.ask") as string,
-            href: route("questions.create"),
+            href: route().has("questions.create") ? route("questions.create") : "#",
             paragraph: t("content.ask_paragraph") as string,
             icon: <QuestionMark />
         },
         {
             header: t("content.write") as string,
-            href: route("articles.create"),
+            href: route().has("articles.create") ? route("articles.create") : "#",
             paragraph: t("content.write_paragraph") as string,
             icon: <Pencil />
         },
         {
             header: t("content.discuss") as string,
-            href: route("subjects.create"),
+            href: route().has("subjects.create") ? route("subjects.create") : "#",
             paragraph: t("content.discuss_paragraph") as string,
             icon: <Discuss />
         },

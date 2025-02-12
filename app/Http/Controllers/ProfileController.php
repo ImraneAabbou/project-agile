@@ -78,6 +78,37 @@ class ProfileController extends Controller
 
     public function show(User $user): Response
     {
-        return Inertia::render('Profile/Show', ['user' => $user]);
+        return Inertia::render('Profile/Show', ['user' => $this->sprint1User($user)]);
+    }
+
+    private function sprint1User(User $user): array
+    {
+        return [
+            ...$user->toArray(),
+            'hasPassword' => !!$user->password,
+            'providers' => $user->providers ?? [],
+            'stats' => [
+                'xp' => [
+                    'total' => 0,
+                    'daily' => 0,
+                    'weekly' => 0,
+                    'monthly' => 0,
+                    'yearly' => 0,
+                    'percent_to_next_level' => 0,
+                ],
+                'login' => ['streak' => 0, 'max_streak' => 0, 'streak_started_at' => null],
+                'level' => 1,
+                'timespent' => 0,
+                'last_interaction' => null,
+                'rank' => ['total' => 0],
+            ],
+            'posts' => [],
+            'missions' => [],
+            'totalReceivedUpVotes' => 0,
+            'totalReceivedDownVotes' => 0,
+            'totalReceivedViews' => 0,
+            'answers_count' => 0,
+            'can_ban' => false,
+        ];
     }
 }
