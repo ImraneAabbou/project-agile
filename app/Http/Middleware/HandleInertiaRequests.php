@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Middleware;
@@ -26,13 +27,10 @@ class HandleInertiaRequests extends Middleware
             'notifications' => fn() => ['items' => []],
             'results' => fn() => null,
             'tags_completions' => fn() => [],
-            'notifications' => fn() => ['items' => []],
-            'results' => fn() => null,
-            'tags_completions' => fn() => [],
         ];
     }
 
-    private function sprint1User(\App\Models\User $user): array
+    private function sprint1User(User $user): array
     {
         return [
             ...$user->toArray(),
